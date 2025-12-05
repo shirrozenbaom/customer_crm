@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>
+    {% if customer %}
+        עריכת לקוח
+    {% else %}
+        הוספת לקוח חדש
+    {% endif %}
+</h2>
+
+<form method="post">
+    <div>
+        <label>שם מלא (חובה):</label><br>
+        <input type="text" name="name" required
+               value="{{ customer.name if customer else '' }}">
+    </div>
+
+    <div>
+        <label>אימייל (חובה):</label><br>
+        <input type="email" name="email" required
+               value="{{ customer.email if customer else '' }}">
+    </div>
+
+    <div>
+        <label>טלפון:</label><br>
+        <input type="text" name="phone"
+               value="{{ customer.phone if customer else '' }}">
+    </div>
+
+    <div>
+        <label>חברה:</label><br>
+        <input type="text" name="company"
+               value="{{ customer.company if customer else '' }}">
+    </div>
+
+    <div>
+        <label>הערות:</label><br>
+        <textarea name="notes" rows="4" cols="40">{{ customer.notes if customer else '' }}</textarea>
+    </div>
+
+    <br>
+    <button type="submit" class="btn btn-primary">
+        {% if customer %}עדכון לקוח{% else %}שמירת לקוח{% endif %}
+    </button>
+</form>
+
+{% endblock %}

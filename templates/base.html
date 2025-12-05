@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>מערכת ניהול לקוחות</title>
+
+    <!-- קישור ל-CSS מתוך תיקיית static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>מערכת ניהול לקוחות</h1>
+    <nav>
+        <a href="{{ url_for('customers_list') }}" class="btn">רשימת לקוחות</a>
+        <a href="{{ url_for('customer_create') }}" class="btn btn-primary">לקוח חדש</a>
+    </nav>
+    <hr>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

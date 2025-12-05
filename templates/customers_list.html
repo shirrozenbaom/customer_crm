@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>רשימת לקוחות</h2>
+
+{% if customers %}
+<table>
+    <thead>
+    <tr>
+        <th>שם</th>
+        <th>אימייל</th>
+        <th>טלפון</th>
+        <th>חברה</th>
+        <th>הערות</th>
+        <th>פעולות</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for c in customers %}
+        <tr>
+            <td>{{ c.name }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.phone or '' }}</td>
+            <td>{{ c.company or '' }}</td>
+            <td>{{ c.notes or '' }}</td>
+            <td>
+                <a class="btn" href="{{ url_for('customer_edit', customer_id=c.id) }}">ערוך</a>
+                <a class="btn btn-danger" href="{{ url_for('customer_delete', customer_id=c.id) }}">מחק</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>אין עדיין לקוחות במערכת.</p>
+{% endif %}
+
+{% endblock %}
